@@ -1,0 +1,41 @@
+"use client";
+
+import type { ReactNode } from "react";
+import { Sidebar } from "@/components/layout/sidebar";
+import { Topbar } from "@/components/layout/topbar";
+import { useUiStore } from "@/store/ui-store";
+
+interface DashboardLayoutProps {
+  children: ReactNode;
+}
+
+export default function DashboardLayout({ children }: DashboardLayoutProps) {
+  const { mobileSidebarOpen, setMobileSidebarOpen } = useUiStore();
+
+  return (
+    <div className="flex h-screen overflow-hidden">
+      <div className="hidden h-full shrink-0 lg:block">
+        <Sidebar />
+      </div>
+
+      {mobileSidebarOpen ? (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <button
+            type="button"
+            className="absolute inset-0 bg-black/30"
+            onClick={() => setMobileSidebarOpen(false)}
+            aria-label="Close navigation overlay"
+          />
+          <div className="absolute inset-y-0 start-0 w-[248px] shadow-[0_20px_48px_rgba(20,33,26,.16)]">
+            <Sidebar mobile />
+          </div>
+        </div>
+      ) : null}
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        <Topbar />
+        <main className="flex-1 overflow-y-auto p-4 lg:p-6">{children}</main>
+      </div>
+    </div>
+  );
+}

@@ -10,6 +10,7 @@
   --accent: #c58a2a;
   --muted: #66736c;
   --border: #dfe5e1;
+  --danger: #c43d3d;
 }
 
 .dark {
@@ -22,6 +23,7 @@
   --accent: #ddb15e;
   --muted: #a6b5ac;
   --border: #2b3831;
+  --danger: #e66a6a;
 }
 
 @theme inline {
