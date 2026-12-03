@@ -1,5 +1,6 @@
 import { PageHeader } from "@/components/common/page-header";
 import { StatusBadge } from "@/components/ui/status-badge";
+import { UrlFilterInput } from "@/components/common/url-filter-input";
 
 export default function OverviewPage() {
   return (
@@ -9,6 +10,9 @@ export default function OverviewPage() {
         description="Today’s operating snapshot across orders and inventory."
         actions={<StatusBadge tone="success">All systems normal</StatusBadge>}
       />
+      <div className="mb-4 max-w-md">
+        <UrlFilterInput placeholder="Search dashboard records" />
+      </div>
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
           ["Today’s orders", "148", "+12.4%"],
