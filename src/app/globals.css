@@ -65,6 +65,35 @@ textarea {
   background: color-mix(in srgb, var(--primary) 20%, transparent);
 }
 
+@media (max-width: 767px) {
+  .mobile-card-table table,
+  .mobile-card-table thead,
+  .mobile-card-table tbody,
+  .mobile-card-table tr,
+  .mobile-card-table th,
+  .mobile-card-table td {
+    display: block;
+  }
+
+  .mobile-card-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .mobile-card-table tbody tr {
+    margin: 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .mobile-card-table td {
+    min-height: 44px;
+    border-top: 1px solid var(--border);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

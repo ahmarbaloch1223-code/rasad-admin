@@ -3,6 +3,8 @@
 import type { ReactNode } from "react";
 import { Sidebar } from "@/components/layout/sidebar";
 import { Topbar } from "@/components/layout/topbar";
+import { SkipLink } from "@/components/common/skip-link";
+import { CommandPalette } from "@/components/layout/command-palette";
 import { useUiStore } from "@/store/ui-store";
 
 interface DashboardLayoutProps {
@@ -14,6 +16,8 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
 
   return (
     <div className="flex h-screen overflow-hidden">
+      <SkipLink />
+      <CommandPalette />
       <div className="hidden h-full shrink-0 lg:block">
         <Sidebar />
       </div>
@@ -34,7 +38,9 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar />
-        <main className="flex-1 overflow-y-auto p-4 lg:p-6">{children}</main>
+        <main id="main-content" className="flex-1 overflow-y-auto p-4 lg:p-6" tabIndex={-1}>
+          {children}
+        </main>
       </div>
     </div>
   );

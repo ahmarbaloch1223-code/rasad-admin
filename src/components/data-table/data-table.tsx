@@ -33,7 +33,7 @@ export function DataTable<TData>({ columns, data, searchablePlaceholder }: DataT
   });
 
   return (
-    <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
+    <div className="mobile-card-table overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
       {searchablePlaceholder ? (
         <div className="border-b border-[var(--border)] p-3">
           <input
