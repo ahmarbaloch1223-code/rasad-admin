@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rasad Admin
 
-## Getting Started
+Rasad Admin is a frontend-only operations dashboard for a Pakistan-based grocery and retail ordering business.
 
-First, run the development server:
+## Tech stack
+
+- Next.js App Router and React 19
+- TypeScript strict mode
+- Tailwind CSS
+- Radix UI primitives
+- TanStack Query and Table
+- Zustand
+- React Hook Form and Zod
+- Recharts and date-fns
+- Lucide icons
+- next-themes and next-intl
+- Typed mock service boundary
+
+## Prerequisites
+
+- Node.js 24 or newer
+- npm 11 or newer
+
+## Setup
+
+```bash
+cd rasad-admin
+cp .env.example .env.local
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`.
+
+## Scripts
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm run start
+npm run lint
+npm run lint:fix
+npm run typecheck
+npm run format
+npm test
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`src/app` contains routes and layouts. `src/components` contains reusable UI and layout primitives. `src/features` contains module-specific components, forms, hooks, schemas, services, and types. `src/services` is the replaceable API boundary. `src/mocks` contains fixtures and request handlers. `docs` contains architecture and design documentation.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Conventions
 
-## Learn More
+- Keep components server-side unless interaction requires client state.
+- Keep files near 250 lines or less and separate responsibilities.
+- Never introduce `any`.
+- Use design tokens and shared primitives documented in `docs/DESIGN_SYSTEM.md`.
+- Use URL state for shareable list filters.
+- Use Zod for form validation and inline field errors.
 
-To learn more about Next.js, take a look at the following resources:
+## Adding a module
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Add its route under `src/app/(dashboard)/`.
+2. Add module types, schemas, fixtures, hooks, and components under `src/features/<module>`.
+3. Extend typed services in `src/services`.
+4. Add navigation and translation entries.
+5. Add loading, empty, error, and success states.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Replacing the mock API
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Implement `ApiService` in `src/services` and update the exported service implementation. Feature components import the service interface rather than mock fixtures or HTTP details.
