@@ -5,14 +5,32 @@ import { Sidebar } from "@/components/layout/sidebar";
 import { Topbar } from "@/components/layout/topbar";
 import { SkipLink } from "@/components/common/skip-link";
 import { CommandPalette } from "@/components/layout/command-palette";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { useUiStore } from "@/store/ui-store";
+import { useAuthStore } from "@/store/auth-store";
 
 interface DashboardLayoutProps {
   children: ReactNode;
 }
 
 export default function DashboardLayout({ children }: DashboardLayoutProps) {
+  const router = useRouter();
   const { mobileSidebarOpen, setMobileSidebarOpen } = useUiStore();
+  const { authenticated, initializing, initialize } = useAuthStore();
+
+  useEffect(() => {
+    void initialize();
+  }, [initialize]);
+
+  useEffect(() => {
+    if (!initializing && !authenticated) router.replace("/login");
+  }, [authenticated, initializing, router]);
+
+  if (initializing) {
+    return <div className="grid h-screen place-items-center text-sm text-[var(--muted)]">Loading session...</div>;
+  }
+  if (!authenticated) return null;
 
   return (
     <div className="flex h-screen overflow-hidden">

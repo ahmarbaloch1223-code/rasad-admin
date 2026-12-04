@@ -3,10 +3,15 @@
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { useTheme } from "next-themes";
 import { Bell, Check, Languages, Menu, Monitor, Moon, Search, Sun } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useUiStore } from "@/store/ui-store";
+import { useAuthStore } from "@/store/auth-store";
 
 export function Topbar() {
+  const router = useRouter();
   const { setTheme, theme } = useTheme();
+  const profile = useAuthStore((state) => state.profile);
+  const logout = useAuthStore((state) => state.logout);
   const { setMobileSidebarOpen, setCommandOpen } = useUiStore();
 
   return (
@@ -97,7 +102,12 @@ export function Topbar() {
               className="ms-1 grid h-9 w-9 place-items-center rounded-full bg-[#E7EEE9] text-xs font-semibold text-[var(--primary)]"
               aria-label="Open profile menu"
             >
-              AK
+              {(profile?.name ?? "RA")
+                .split(" ")
+                .map((part) => part[0])
+                .join("")
+                .slice(0, 2)
+                .toUpperCase()} 
             </button>
           </DropdownMenu.Trigger>
           <DropdownMenu.Portal>
@@ -107,13 +117,13 @@ export function Topbar() {
               className="z-50 min-w-48 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] p-1 shadow-[0_8px_24px_rgba(20,33,26,.10)]"
             >
               <div className="border-b border-[var(--border)] px-3 py-2">
-                <p className="text-sm font-medium">Ahmed Khan</p>
-                <p className="text-xs text-[var(--muted)]">ahmed@rasad.pk</p>
+                <p className="text-sm font-medium">{profile?.name ?? "Rasad Staff"}</p>
+                <p className="text-xs text-[var(--muted)]">{profile?.email ?? ""}</p>
               </div>
-              <DropdownMenu.Item className="mt-1 cursor-pointer rounded-md px-3 py-2 text-sm outline-none hover:bg-black/[0.04]">
+              <DropdownMenu.Item onSelect={() => router.push("/profile")} className="mt-1 cursor-pointer rounded-md px-3 py-2 text-sm outline-none hover:bg-black/[0.04]">
                 My account
               </DropdownMenu.Item>
-              <DropdownMenu.Item className="cursor-pointer rounded-md px-3 py-2 text-sm outline-none hover:bg-black/[0.04]">
+              <DropdownMenu.Item onSelect={() => void logout().then(() => router.replace("/login"))} className="cursor-pointer rounded-md px-3 py-2 text-sm outline-none hover:bg-black/[0.04]">
                 Sign out
               </DropdownMenu.Item>
             </DropdownMenu.Content>
