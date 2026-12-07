@@ -33,6 +33,7 @@ interface AuthState {
   initialize: () => Promise<void>;
   refresh: () => Promise<void>;
   updateProfile: (name: string) => Promise<void>;
+  changePassword: (currentPassword: string, newPassword: string) => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -87,6 +88,13 @@ export const useAuthStore = create<AuthState>((set) => ({
       body: JSON.stringify({ name }),
     });
     set({ profile });
+  },
+
+  changePassword: async (currentPassword, newPassword) => {
+    await apiRequest<{ changed: boolean }>("/admin/me/change-password", {
+      method: "POST",
+      body: JSON.stringify({ currentPassword, newPassword }),
+    });
   },
 
   logout: async () => {

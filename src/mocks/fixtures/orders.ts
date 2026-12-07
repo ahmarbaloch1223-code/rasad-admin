@@ -6,6 +6,9 @@ export type OrderStatus =
 
 export interface OrderRow {
   id: string;
+  recordId?: string;
+  backendStatus?:
+    "NEW" | "CONFIRMED" | "PACKING" | "OUT_FOR_DELIVERY" | "DELIVERED" | "CANCELLED" | "RETURNED";
   customer: string;
   city: string;
   items: number;

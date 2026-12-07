@@ -58,6 +58,12 @@ npm test
 - Use URL state for shareable list filters.
 - Use Zod for form validation and inline field errors.
 
+## Account security
+
+Admins can update their profile name and change their password from **My profile**. Password changes require the current password and revoke other active admin sessions; the current session remains active.
+
+The sign-in page uses a locally stored grocery-produce photograph sourced from [Unsplash](https://images.unsplash.com/photo-1542838132-92c53300491e), with a dark overlay to keep the heading readable.
+
 ## Adding a module
 
 1. Add its route under `src/app/(dashboard)/`.

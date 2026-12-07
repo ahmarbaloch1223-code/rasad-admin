@@ -2,7 +2,7 @@ export interface ModuleRow {
   id: string;
   name: string;
   detail: string;
-  status: "Active" | "Pending" | "Verified" | "Blocked" | "Scheduled" | "Draft";
+  status: string;
   meta: string;
 }
 

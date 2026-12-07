@@ -13,6 +13,7 @@ export const usePermissionStore = create<PermissionState>(() => ({
     "inventory.manage",
     "payments.manage",
     "staff.manage",
+    "customers.manage",
     "reports.view",
   ],
 }));

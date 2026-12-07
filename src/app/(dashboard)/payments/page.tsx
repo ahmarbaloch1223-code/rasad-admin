@@ -1,12 +1,7 @@
-import { ModuleListPage } from "@/features/common/module-list-page";
+import { PaymentsPage } from "@/features/payments/payments-page";
+
+export const instant = false;
 
 export default function Page() {
-  return (
-    <ModuleListPage
-      module="payments"
-      title="Payments"
-      description="Review transactions, settlements, COD, refunds, and ledgers."
-      actionLabel="Record payment"
-    />
-  );
+  return <PaymentsPage />;
 }

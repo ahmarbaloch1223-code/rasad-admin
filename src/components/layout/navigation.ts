@@ -35,37 +35,37 @@ export interface NavigationGroup {
 
 export const navigationGroups: NavigationGroup[] = [
   {
-    label: "Operations",
+    label: "Daily work",
     items: [
-      { label: "Overview", href: "/", icon: LayoutDashboard },
-      { label: "Orders", href: "/orders", icon: ShoppingCart, badge: 12 },
-      { label: "Deliveries", href: "/deliveries", icon: Truck, badge: 5 },
+      { label: "Home", href: "/", icon: LayoutDashboard },
+      { label: "Orders", href: "/orders", icon: ShoppingCart },
+      { label: "Deliveries", href: "/deliveries", icon: Truck },
       { label: "Riders", href: "/riders", icon: UserCog },
     ],
   },
   {
-    label: "Catalog",
+    label: "Store & stock",
     items: [
       { label: "Products", href: "/products", icon: Package },
       { label: "Categories", href: "/categories", icon: Tags },
       { label: "Brands", href: "/brands", icon: Building2 },
-      { label: "Inventory", href: "/inventory", icon: Boxes, badge: 8 },
+      { label: "Inventory", href: "/inventory", icon: Boxes },
     ],
   },
   {
-    label: "Customers",
+    label: "Customers & sales",
     items: [
       { label: "Customers", href: "/customers", icon: Users },
       { label: "Payments", href: "/payments", icon: BadgeIndianRupee },
       { label: "Promotions", href: "/promotions", icon: Megaphone },
       { label: "Notifications", href: "/notifications", icon: Bell },
+      { label: "Support", href: "/support", icon: Headphones },
     ],
   },
   {
-    label: "Management",
+    label: "Business & settings",
     items: [
       { label: "Reports", href: "/reports", icon: BarChart3 },
-      { label: "Support", href: "/support", icon: Headphones, badge: 4 },
       { label: "Staff & Roles", href: "/staff", icon: ShieldCheck },
       { label: "Audit Logs", href: "/audit-logs", icon: ClipboardCheck },
       { label: "Settings", href: "/settings", icon: Settings },

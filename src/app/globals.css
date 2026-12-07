@@ -1,29 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f7f8f6;
-  --foreground: #17201b;
+  --background: #f4f6f3;
+  --foreground: #17241d;
   --surface: #ffffff;
   --surface-elevated: #ffffff;
-  --primary: #166344;
+  --primary: #176b4a;
   --primary-foreground: #ffffff;
-  --accent: #c58a2a;
-  --muted: #66736c;
-  --border: #dfe5e1;
-  --danger: #c43d3d;
+  --accent: #d19a3b;
+  --muted: #68766e;
+  --border: #e2e8e3;
+  --danger: #c2413b;
 }
 
 .dark {
-  --background: #0d1511;
-  --foreground: #edf3ef;
-  --surface: #141d18;
-  --surface-elevated: #1a261f;
-  --primary: #4daa82;
+  --background: #101713;
+  --foreground: #eef4ef;
+  --surface: #17211b;
+  --surface-elevated: #1d2922;
+  --primary: #58b58a;
   --primary-foreground: #07130d;
-  --accent: #ddb15e;
-  --muted: #a6b5ac;
-  --border: #2b3831;
-  --danger: #e66a6a;
+  --accent: #e0b15a;
+  --muted: #a5b3aa;
+  --border: #2c3a31;
+  --danger: #ed7770;
 }
 
 @theme inline {
@@ -52,6 +52,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 button,

@@ -1,12 +1,7 @@
-import { ModuleListPage } from "@/features/common/module-list-page";
+import { DeliveriesPage } from "@/features/deliveries/deliveries-page";
+
+export const instant = false;
 
 export default function Page() {
-  return (
-    <ModuleListPage
-      module="deliveries"
-      title="Deliveries"
-      description="Track active deliveries and proof-of-delivery status."
-      actionLabel="Create delivery"
-    />
-  );
+  return <DeliveriesPage />;
 }

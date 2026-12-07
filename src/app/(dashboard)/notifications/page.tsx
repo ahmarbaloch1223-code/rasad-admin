@@ -1,12 +1,7 @@
-import { ModuleListPage } from "@/features/common/module-list-page";
+import { NotificationsPage } from "@/features/notifications/notifications-page";
+
+export const instant = false;
 
 export default function Page() {
-  return (
-    <ModuleListPage
-      module="notifications"
-      title="Notifications"
-      description="Compose push, SMS, and WhatsApp campaigns."
-      actionLabel="New campaign"
-    />
-  );
+  return <NotificationsPage />;
 }

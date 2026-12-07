@@ -4,6 +4,8 @@ import { Input } from "@/components/ui/input";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { EmptyState } from "@/components/common/empty-state";
 
+export const instant = false;
+
 export default function GalleryPage() {
   return (
     <>

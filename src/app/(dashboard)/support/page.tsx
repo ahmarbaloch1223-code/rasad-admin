@@ -1,12 +1,7 @@
-import { ModuleListPage } from "@/features/common/module-list-page";
+import { SupportPage } from "@/features/support/support-page";
+
+export const instant = false;
 
 export default function Page() {
-  return (
-    <ModuleListPage
-      module="support"
-      title="Support"
-      description="Manage tickets and customer complaints."
-      actionLabel="New ticket"
-    />
-  );
+  return <SupportPage />;
 }

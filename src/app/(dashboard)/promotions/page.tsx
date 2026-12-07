@@ -1,12 +1,7 @@
-import { ModuleListPage } from "@/features/common/module-list-page";
+import { PromotionsPage } from "@/features/promotions/promotions-page";
+
+export const instant = false;
 
 export default function Page() {
-  return (
-    <ModuleListPage
-      module="promotions"
-      title="Promotions"
-      description="Create promo codes, campaigns, and minimum-order rules."
-      actionLabel="Create promotion"
-    />
-  );
+  return <PromotionsPage />;
 }

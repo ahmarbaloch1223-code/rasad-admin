@@ -1,12 +1,7 @@
-import { ModuleListPage } from "@/features/common/module-list-page";
+import { InventoryPage } from "@/features/inventory/inventory-page";
+
+export const instant = false;
 
 export default function Page() {
-  return (
-    <ModuleListPage
-      module="inventory"
-      title="Inventory"
-      description="Monitor stock across warehouses and low-stock thresholds."
-      actionLabel="Adjust stock"
-    />
-  );
+  return <InventoryPage />;
 }

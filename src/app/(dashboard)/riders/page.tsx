@@ -1,12 +1,7 @@
-import { ModuleListPage } from "@/features/common/module-list-page";
+import { RidersPage } from "@/features/riders/riders-page";
+
+export const instant = false;
 
 export default function Page() {
-  return (
-    <ModuleListPage
-      module="riders"
-      title="Riders"
-      description="Manage rider availability, assignments, and zones."
-      actionLabel="Add rider"
-    />
-  );
+  return <RidersPage />;
 }

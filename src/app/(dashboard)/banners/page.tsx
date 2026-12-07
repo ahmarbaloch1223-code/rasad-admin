@@ -1,12 +1,7 @@
-import { ModuleListPage } from "@/features/common/module-list-page";
+import { BannersPage } from "@/features/banners/banners-page";
+
+export const instant = false;
 
 export default function Page() {
-  return (
-    <ModuleListPage
-      module="banners"
-      title="Banners"
-      description="Schedule and arrange app promotional banners."
-      actionLabel="Add banner"
-    />
-  );
+  return <BannersPage />;
 }

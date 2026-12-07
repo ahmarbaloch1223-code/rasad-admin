@@ -1,5 +1,7 @@
 import { ModuleListPage } from "@/features/common/module-list-page";
 
+export const instant = false;
+
 export default function Page() {
   return (
     <ModuleListPage

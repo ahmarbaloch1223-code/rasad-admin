@@ -4,7 +4,12 @@ import type { ReactNode } from "react";
 import { usePermissionStore } from "@/store/permission-store";
 
 export type Permission =
-  "orders.manage" | "inventory.manage" | "payments.manage" | "staff.manage" | "reports.view";
+  | "orders.manage"
+  | "inventory.manage"
+  | "payments.manage"
+  | "staff.manage"
+  | "customers.manage"
+  | "reports.view";
 
 interface PermissionProps {
   permission: Permission;

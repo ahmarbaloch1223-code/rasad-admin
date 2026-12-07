@@ -1,12 +1,7 @@
-import { ModuleListPage } from "@/features/common/module-list-page";
+import { ReportsPage } from "@/features/reports/reports-page";
+
+export const instant = false;
 
 export default function Page() {
-  return (
-    <ModuleListPage
-      module="reports"
-      title="Reports"
-      description="Build sales, inventory, customer, and delivery reports."
-      actionLabel="Create report"
-    />
-  );
+  return <ReportsPage />;
 }
